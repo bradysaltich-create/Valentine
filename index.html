@@ -6,110 +6,458 @@
   <title>Valentine?</title>
 
   <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#240b36;
+      --card: rgba(255,255,255,.10);
+      --card2: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.16);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --pink:#ff4d8d;
+      --red:#ff2d55;
+    }
+
+    *{ box-sizing:border-box; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+
     body{
       margin:0;
-      height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      background:linear-gradient(135deg,#ff4d8d,#6b0f6b);
-      font-family:Arial, Helvetica, sans-serif;
-      color:white;
-      text-align:center;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 15% 10%, #3a0f6b 0%, transparent 55%),
+        radial-gradient(1200px 800px at 85% 20%, #0c6b6b 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
       overflow:hidden;
+      padding: 22px 14px;
+    }
+
+    /* tulips background (won’t cover the card text) */
+    body::before{
+      content:"🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷";
+      position:fixed;
+      left:-10%;
+      right:-10%;
+      bottom:-10px;
+      height: 38vh;
+      display:flex;
+      flex-wrap:wrap;
+      align-content:flex-end;
+      justify-content:center;
+      gap: 14px 18px;
+      font-size: 32px;
+      opacity:.22;
+      filter: blur(.2px);
+      pointer-events:none;
+      z-index:0;
+      transform: rotate(-1deg);
+    }
+
+    /* extra tulips floating higher */
+    body::after{
+      content:"🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷 🌷";
+      position:fixed;
+      left:-10%;
+      right:-10%;
+      bottom: 22vh;
+      height: 18vh;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-around;
+      align-items:center;
+      font-size: 26px;
+      opacity:.14;
+      pointer-events:none;
+      z-index:0;
+      animation: drift 10s ease-in-out infinite;
+    }
+    @keyframes drift{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
     }
 
     .card{
-      background:rgba(255,255,255,.1);
-      padding:40px;
-      border-radius:20px;
+      position:relative;
+      z-index:1; /* keeps text ABOVE tulips */
+      width:min(780px, 94vw);
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      border-radius: 22px;
+      padding: 24px 20px;
       backdrop-filter: blur(10px);
-      width:90%;
-      max-width:500px;
     }
 
-    h1{font-size:32px;margin-bottom:10px;}
-    p{opacity:.85;margin-bottom:30px;}
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,77,141,.14);
+      border: 1px solid rgba(255,77,141,.25);
+      color: var(--muted);
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:50%;
+      background: var(--pink);
+      box-shadow: 0 0 18px rgba(255,77,141,.9);
+    }
+
+    h1{
+      margin:14px 0 8px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -.7px;
+    }
+    .name{
+      background: linear-gradient(90deg, #fff, #ffd1e2, #bfffee);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    p{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.55;
+    }
+
+    /* layout: content + image */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      margin-top: 14px;
+      align-items:start;
+    }
+    @media (max-width: 760px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .photoCard{
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+    }
+    .photoCard img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+    .photoCaption{
+      font-size: 12.5px;
+      color: rgba(255,255,255,.58);
+      padding: 10px 12px 12px;
+    }
+
+    /* button area */
+    .actions{
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.14);
+      border: 1px solid rgba(255,255,255,.12);
+      position: relative;
+      overflow:hidden;
+    }
+    .actions::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,77,141,.22), transparent 40%),
+        radial-gradient(circle at 70% 60%, rgba(70,240,198,.14), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(255,45,85,.16), transparent 40%);
+      animation: swirl 8s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes swirl{
+      0%,100%{transform: rotate(0deg) scale(1)}
+      50%{transform: rotate(10deg) scale(1.05)}
+    }
+
+    .btnRow{
+      position:relative;
+      z-index:1; /* above the pretty background */
+      height: 88px; /* keeps buttons from ever sitting on your text */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 14px;
+    }
 
     .btn{
-      padding:14px 24px;
-      font-size:18px;
-      border:none;
-      border-radius:10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      border: 0;
       cursor:pointer;
-      position:absolute;
-    }
-
-    #yesBtn{
-      background:#ff2d55;
-      left:40%;
-      top:60%;
-    }
-
-    #noBtn{
-      background:#555;
-      left:60%;
-      top:60%;
-    }
-
-    .modal{
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.6);
-      justify-content:center;
+      user-select:none;
+      display:inline-flex;
+      gap:10px;
       align-items:center;
+      white-space:nowrap;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    .btn:active{ transform: scale(.98); }
+
+    .btn-yes{
+      background: linear-gradient(135deg, var(--pink), var(--red));
+      color: #fff;
+      box-shadow: 0 14px 35px rgba(255,45,85,.35);
+    }
+    .btn-yes:hover{ filter: brightness(1.06); box-shadow: 0 16px 45px rgba(255,45,85,.45); }
+
+    .btn-no{
+      background: rgba(255,255,255,.10);
+      color: rgba(255,255,255,.86);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 14px 35px rgba(0,0,0,.25);
+      position:absolute; /* only the NO moves, inside the button zone */
+      left: calc(50% + 90px);
+      top: 50%;
+      transform: translate(-50%, -50%);
     }
 
-    .modal-content{
-      background:white;
-      color:black;
-      padding:30px;
-      border-radius:20px;
-      font-size:20px;
-      max-width:350px;
+    .footer{
+      margin-top: 14px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+      z-index:1;
+      position:relative;
+    }
+
+    /* modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+      z-index:10;
+    }
+    .modal.show{ display:grid; }
+
+    .modal-card{
+      width:min(560px, 92vw);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.07));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .confetti{
+      position:absolute; inset:-30%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,77,141,.22), transparent 35%),
+        radial-gradient(circle at 80% 30%, rgba(70,240,198,.16), transparent 40%),
+        radial-gradient(circle at 40% 80%, rgba(255,45,85,.18), transparent 35%);
+      transform: rotate(8deg);
+      pointer-events:none;
+      animation: pop 2.3s ease-in-out infinite;
+      opacity:.9;
+    }
+    @keyframes pop{
+      0%,100%{filter: saturate(1); transform: rotate(8deg) scale(1);}
+      50%{filter: saturate(1.2); transform: rotate(2deg) scale(1.03);}
+    }
+
+    .modal-card h2{ margin:0 0 8px; font-size: 26px; }
+    .modal-card p{ margin: 0 0 14px; color: rgba(255,255,255,.86); line-height:1.5; }
+
+    .close{
+      width:100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 0;
+      cursor:pointer;
+      font-weight:900;
+      background: rgba(255,255,255,.14);
+      color: rgba(255,255,255,.92);
     }
   </style>
 </head>
 
 <body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span> Valentine request — classified: adorable</div>
 
-<div class="card">
-  <h1>A’driana, will you be my Valentine? 💌</h1>
+    <div class="grid">
+      <div>
+        <h1>
+          A’driana <span class="name">💌</span><br/>
+          will you be my Valentine?
+        </h1>
 
-  <!-- UPDATED TEXT HERE -->
-  <p>I did more work on this than I have done this whole school year</p>
+        <p>I did more work on this than I have done this whole school year</p>
 
-  <button id="yesBtn" class="btn">Yes ❤️</button>
-  <button id="noBtn" class="btn">No 🙃</button>
-</div>
+        <div class="actions" aria-label="Buttons area">
+          <div class="btnRow" id="btnZone">
+            <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+            <button class="btn btn-no" id="noBtn">No 🙃</button>
+          </div>
 
-<div class="modal" id="modal">
-  <div class="modal-content">
-    <!-- UPDATED TEXT HERE -->
-    You're my valentine for the rest of your life, I love you mostest ❤️
+          <div class="footer">
+            <div>🌷 Tulip-certified romantic</div>
+            <div>Tip: “No” is shy.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="photoCard" aria-label="Benson Boone photo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Benson_Boone.jpg"
+          alt="Benson Boone"
+          loading="lazy"
+        />
+        <div class="photoCaption">Benson Boone cameo ✨</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="confetti"></div>
+      <h2>YESSS 💘</h2>
+      <p>You're my valentine for the rest of your life, I love you mostest</p>
+      <button class="close" id="closeBtn">Close 💞</button>
+    </div>
   </div>
-</div>
 
-<script>
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
-const modal = document.getElementById("modal");
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const btnZone = document.getElementById("btnZone");
+    const yesBtn = document.getElementById("yesBtn");
+    const modal = document.getElementById("modal");
+    const closeBtn = document.getElementById("closeBtn");
 
-yesBtn.onclick = () => modal.style.display = "flex";
+    function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
 
-// make NO button dodge
-document.addEventListener("mousemove", (e)=>{
-  const rect = noBtn.getBoundingClientRect();
-  const dx = e.clientX - (rect.left + rect.width/2);
-  const dy = e.clientY - (rect.top + rect.height/2);
+    function moveNoButton(awayX=null, awayY=null){
+      const zone = btnZone.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
 
-  if(Math.hypot(dx,dy) < 100){
-    noBtn.style.left = Math.random()*80 + "%";
-    noBtn.style.top = Math.random()*80 + "%";
-  }
-});
-</script>
+      const pad = 10;
+      const maxX = zone.width - btn.width - pad;
+      const maxY = zone.height - btn.height - pad;
 
+      let best = null;
+
+      for(let i=0;i<14;i++){
+        const x = Math.random() * maxX + pad;
+        const y = Math.random() * maxY + pad;
+
+        // Score by distance from pointer (if we have it)
+        let score = Math.random();
+        if(awayX !== null && awayY !== null){
+          const dx = (zone.left + x) - awayX;
+          const dy = (zone.top + y) - awayY;
+          score = dx*dx + dy*dy;
+        }
+
+        if(!best || score > best.score) best = {x,y,score};
+      }
+
+      const x = clamp(best.x, pad, maxX + pad);
+      const y = clamp(best.y, pad, maxY + pad);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    // Initialize NO position in the button zone
+    window.addEventListener("load", () => {
+      // put NO somewhere to the right-ish at start
+      noBtn.style.left = "65%";
+      noBtn.style.top = "50%";
+    });
+
+    // Dodge on hover near it (desktop)
+    btnZone.addEventListener("mousemove", (e) => {
+      const r = noBtn.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      if(dist < 120) moveNoButton(e.clientX, e.clientY);
+    });
+
+    // Dodge on touch (mobile)
+    noBtn.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      moveNoButton(t.clientX, t.clientY);
+      e.preventDefault();
+    }, {passive:false});
+
+    // If clicked anyway, still move
+    noBtn.addEventListener("click", (e) => {
+      noBtn.textContent = "Nice try 😭";
+      moveNoButton(e.clientX, e.clientY);
+    });
+
+    // Silly song generator (WebAudio — no external files)
+    let audioCtx;
+    function playSillySong(){
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+
+      const notes = [
+        523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+        523.25, 587.33, 659.25, 698.46, // C5 D5 E5 F5
+        659.25, 587.33, 523.25,         // E5 D5 C5
+        440.00, 493.88, 523.25          // A4 B4 C5
+      ];
+
+      const tempo = 0.12; // seconds per note (silly = bouncy)
+      notes.forEach((freq, i) => {
+        const t = now + i * tempo;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        // Triangle sounds goofy-clean (not harsh)
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+
+        // Plucky envelope
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + tempo - 0.01);
+
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + tempo);
+      });
+    }
+
+    yesBtn.addEventListener("click", async () => {
+      // ensure audio starts on user gesture
+      playSillySong();
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden","false");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden","true");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal){
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden","true");
+      }
+    });
+  </script>
 </body>
 </html>
